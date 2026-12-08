@@ -6,7 +6,7 @@
   ],
   "lazyCodeLoading": "requiredComponents",
   "window": {
-    "navigationBarTitleText": "我是你的眼",
+    "navigationBarTitleText": "视觉识别助手",
     "navigationBarBackgroundColor": "#000000",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#000000"

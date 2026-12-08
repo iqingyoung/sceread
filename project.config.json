@@ -45,7 +45,7 @@
     "disableSWC": true
   },
   "appid": "wxYOUR_APPID",
-  "projectname": "quickstart-wx-cloud",
+  "projectname": "sceread",
   "libVersion": "2.20.1",
   "cloudfunctionTemplateRoot": "cloudfunctionTemplate/",
   "condition": {
