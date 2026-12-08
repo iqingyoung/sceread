@@ -1,0 +1,50 @@
+<view class="wrap">
+
+  <view class="sec">
+    <view class="title">环境</view>
+    <view class="mono">基础库 {{libVersion}}｜WebAudio {{waSupported ? '可用' : '不可用'}}｜1x 音频 {{hasAudio ? '已缓存' : '未合成'}}</view>
+  </view>
+
+  <view class="sec">
+    <view class="title">A 云端变速（WebAudio 1x 播放）</view>
+    <view class="mono">倍速 {{rate}}x（云端 SF speed 直传，0.25–4.0）</view>
+    <slider min="10" max="40" step="1" value="{{rate * 10}}" bindchanging="onRateChange" bindchange="onRateChange" activeColor="#00e08a" block-size="28" />
+    <button class="btn primary" bindtap="playWebAudio">A1 云端 ×{{rate}} 合成 → 1x 播放</button>
+    <view class="hint">听：① 出声吗 ② 与 1x 相比语速真变快了吗（先把滑块拉到 1.0 听基线）③ 不变调（变速已在云端完成，前端恒 1x）</view>
+  </view>
+
+  <view class="sec">
+    <view class="title">B InnerAudio 基线对照</view>
+    <button class="btn" bindtap="playInner1x">B1 InnerAudio 1x（基线，应有声）</button>
+    <view class="hint">若 B1 有声、A1 无声 → 是 WebAudio 路径静音（需排查）；若两者都无声 → 音频本身/云函数问题。A1 解码失败会自动回落 B1 路径</view>
+  </view>
+
+  <view class="sec">
+    <view class="title">C 系统读屏扫读</view>
+    <view class="hint">先开旁白（iOS：设置→通用→辅助功能→旁白）或 TalkBack，再用单指向右滑动扫读下面三块，观察能否读全、语速是否可调。另请分别在手机静音键「开」和「关」两种状态下各听一次 A/B（本 app 依赖忽略静音键）</view>
+    <view class="read" aria-role="text">第一块，纯文本节点：正前方约五米处有一位行人正在靠近，请注意靠右慢行。</view>
+    <view class="read" aria-role="text" aria-label="第二块，使用 aria-label：前方两米有台阶，请抬脚。">前方两米有台阶，请抬脚。</view>
+    <view class="read" aria-role="text">第三块，长文本一次读：这一页共有三段文字，第一段介绍产品的使用方式，第二段说明注意事项，第三段给出联系方式。请确认读屏是否会把整段读完、中途能否暂停。</view>
+    <button class="btn" bindtap="changeLive">C4 aria-live 自动播报测试</button>
+    <view class="read" aria-role="text" aria-live="polite" aria-atomic="true">{{liveText}}</view>
+    <view class="hint">点 C4 若读屏自动念出新句子，说明能"自动开口"；若没反应，只能靠手指扫读到这一块</view>
+
+    <button class="btn" bindtap="changeSrLive">C5 离屏(sr-only) aria-live 测试</button>
+    <view class="sr-only" aria-role="text" aria-live="assertive" aria-atomic="true">{{srText}}</view>
+    <view class="hint">C5 用的是与正式页面**完全相同**的离屏节点写法（position:absolute + left:-9999rpx）。若 C5 能自动念出而 C4 不能，说明 assertive 有效；若 C4 能念、C5 不能，说明离屏节点读屏读不到，正式页面的 3x/4x 档需要改成可见节点</view>
+  </view>
+
+  <view class="sec">
+    <view class="title">D OCR 通道诊断</view>
+    <view class="hint">拍一张书页，按钮会直连 paddleOcr 云函数并报告：耗时 / 实际来源（deepseek-ocr=新版，旧版会走回退）/ 输出字数 / 是否检出残留标签。用来判断线上云函数是不是最新版</view>
+    <button class="btn primary" bindtap="diagOcr">D1 拍照并诊断 OCR 通道</button>
+  </view>
+
+  <view class="sec">
+    <view class="title">日志</view>
+    <view class="mono" wx:for="{{logs}}" wx:key="index">{{item}}</view>
+    <button class="btn small" bindtap="stopAll">停止播放</button>
+    <button class="btn small" bindtap="clearLog">清空日志</button>
+  </view>
+
+</view>

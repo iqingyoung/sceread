@@ -1,0 +1,45 @@
+<view class="container">
+  <camera
+    device-position="back"
+    flash="off"
+    binderror="onCameraError"
+    bindinitdone="onCameraReady"
+    class="camera">
+  </camera>
+
+  <view class="topbar">
+    <text class="rate-label">语速 {{speechRateText}}</text>
+    <button class="rate-voice" size="mini" bindtap="openVoiceSpeed">语音调速</button>
+  </view>
+
+  <view class="rate-side">
+    <button class="rate-btn" bindtap="nudgeRate" data-dir="up">▲</button>
+    <button class="rate-btn" bindtap="nudgeRate" data-dir="down">▼</button>
+  </view>
+
+  <view class="rate-presets">
+    <text class="preset-tip">常用倍速</text>
+    <view class="preset-row">
+      <button class="preset-btn" bindtap="setRatePreset" data-rate="1">1x</button>
+      <button class="preset-btn" bindtap="setRatePreset" data-rate="2">2x</button>
+      <button class="preset-btn" bindtap="setRatePreset" data-rate="3">3x</button>
+      <button class="preset-btn" bindtap="setRatePreset" data-rate="4">4x</button>
+    </view>
+  </view>
+
+  <view class="status">{{statusText}}</view>
+
+  <!-- 系统读屏通道（>2.4x 档）：内容交给旁白/TalkBack 用系统倍速朗读。
+       视觉上移出屏幕但保留在可访问性树里（不能用 display:none / opacity:0，读屏会读不到）。 -->
+  <view class="sr-only" aria-role="text" aria-live="assertive" aria-atomic="true">{{ariaText}}</view>
+
+  <view class="result" wx:if="{{resultText}}">
+    <text>{{resultText}}</text>
+  </view>
+
+  <view class="buttons">
+    <button type="primary" bindtap="startScene" disabled="{{running}}">场景描述</button>
+    <button bindtap="stopScene" disabled="{{!running}}">停止</button>
+    <button bindtap="goReading">读书看报</button>
+  </view>
+</view>

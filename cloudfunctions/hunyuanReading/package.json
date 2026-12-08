@@ -1,0 +1,7 @@
+{
+  "name": "hunyuanReading",
+  "version": "1.0.0",
+  "description": "读书看报：CloudBase AI 网关(hy3) 视觉理解 + 结构化/问答，无需腾讯云 SecretId/Key",
+  "main": "index.js",
+  "dependencies": {}
+}

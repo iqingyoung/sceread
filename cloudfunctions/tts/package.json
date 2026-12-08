@@ -1,0 +1,7 @@
+{
+  "name": "tts",
+  "version": "1.1.0",
+  "description": "SiliconFlow CosyVoice2 语音合成云函数：speed 0.25-4.0 引擎侧变速，claire 音色 gain+4dB 标定。",
+  "main": "index.js",
+  "dependencies": {}
+}

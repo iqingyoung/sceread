@@ -1,0 +1,22 @@
+# 依赖
+node_modules/
+
+# 微信开发者工具私有配置（含本机路径/私有设置，不入库）
+project.private.config.json
+
+# 密钥 / 本地环境变量（仓库内只允许占位符）
+.env
+.env.*
+*.pem
+*.key
+
+# 系统与日志
+.DS_Store
+Thumbs.db
+*.log
+
+# 基准测试产物与样本（可能含个人数据，且体积大，不入库）
+tts_bench/
+__pycache__/
+*.pyc
+.venv/

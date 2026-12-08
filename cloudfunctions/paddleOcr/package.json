@@ -1,0 +1,7 @@
+{
+  "name": "paddleOcr",
+  "version": "1.0.0",
+  "description": "读书看报：PaddleOCR-VL 异步 OCR 云函数中转（提交→轮询→取回文本），失败回退 MiMo",
+  "main": "index.js",
+  "dependencies": {}
+}

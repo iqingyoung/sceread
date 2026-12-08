@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "openapi": []
+  },
+  "timeout": 60,
+  "env": {
+    "SF_BASE": "https://api.siliconflow.cn",
+    "SF_OCR_MODEL": "deepseek-ai/DeepSeek-OCR",
+    "SF_API_KEY": "<YOUR_SILICONFLOW_API_KEY>"
+  }
+}

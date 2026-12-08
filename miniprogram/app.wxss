@@ -1,0 +1,13 @@
+page {
+  background: #000000;
+  color: #ffffff;
+  font-family: -apple-system, "PingFang SC", sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx;
+  box-sizing: border-box;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sceread-deploy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "sceread - 小程序代码上传脚本 (miniprogram-ci)",
+  "scripts": {
+    "deploy": "node upload.js"
+  },
+  "dependencies": {
+    "less": "^4.1.2",
+    "miniprogram-ci": "^1.9.15"
+  }
+}

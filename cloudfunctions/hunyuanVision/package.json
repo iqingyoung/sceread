@@ -1,0 +1,7 @@
+{
+  "name": "hunyuanVision",
+  "version": "1.0.0",
+  "description": "场景描述：CloudBase AI 网关(hy3) 视觉理解，无需腾讯云 SecretId/Key",
+  "main": "index.js",
+  "dependencies": {}
+}
